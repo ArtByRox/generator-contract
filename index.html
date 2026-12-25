@@ -13,7 +13,10 @@
     --accent: #1a1a2e;
     --accent2: #c9a84c;
     --text: #1a1a1a;
-    --muted: #8a8070;
+    --muted: #6e6557;
+    --gold-text: #85650f;
+    --gold-title: #a5832c;
+    --error: #b3261e;
     --light: #f0ece4;
   }
 
@@ -47,10 +50,10 @@
 
   .badge {
     display: inline-block;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: var(--accent2);
+    color: var(--gold-text);
     margin-bottom: 1rem;
   }
 
@@ -63,7 +66,7 @@
   }
 
   h1 em {
-    color: var(--accent2);
+    color: var(--gold-title);
     font-style: italic;
   }
 
@@ -88,7 +91,7 @@
     flex: 1;
     padding: 1rem;
     text-align: center;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--muted);
@@ -100,7 +103,7 @@
 
   .step:last-child { border-right: none; }
   .step.active { background: var(--accent); color: white; }
-  .step.done { color: var(--accent2); }
+  .step.done { color: var(--gold-text); }
 
   .step .num {
     display: block;
@@ -144,7 +147,7 @@
 
   label {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -165,6 +168,20 @@
 
   input:focus, select:focus, textarea:focus { border-color: var(--accent2); }
   textarea { resize: vertical; min-height: 80px; }
+
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  .req { color: var(--error); }
+
+  .field-error {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  [aria-invalid="true"], [aria-invalid="true"]:focus { border-color: var(--error); }
+
+  .field-narrow { max-width: calc(50% - 0.5rem); }
 
   select { cursor: pointer; }
 
@@ -237,7 +254,7 @@
     width: 100%;
     background: var(--accent2);
     border: none;
-    color: white;
+    color: var(--accent);
     font-family: 'Playfair Display', serif;
     font-size: 1rem;
     font-weight: 600;
@@ -352,41 +369,31 @@
   }
 
   .sig-block { border-top: 1px solid #111; padding-top: 0.5rem; }
-  .sig-block .sig-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .sig-block .sig-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .sig-block .sig-name { font-weight: 600; margin-top: 0.3rem; }
 
   .lang-tag {
     display: inline-block;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     background: var(--accent2);
-    color: white;
+    color: var(--accent);
     padding: 0.2rem 0.6rem;
     margin-bottom: 1rem;
   }
 
-  /* AD */
-  .ad-slot {
-    border: 1px dashed var(--border);
-    padding: 1.5rem;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 2rem;
-  }
 
   footer {
     text-align: center;
     margin-top: 3rem;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: var(--muted);
     letter-spacing: 0.05em;
   }
 
   @media (max-width: 560px) {
+    .field-narrow { max-width: none; }
     .grid-2, .grid-3 { grid-template-columns: 1fr; }
     .contract-doc { padding: 1.5rem; }
     .sig-row { grid-template-columns: 1fr; gap: 2rem; }
@@ -397,7 +404,7 @@
 
   @media print {
     body { background: white; padding: 0; }
-    .steps, header, .section, .contract-actions, .ad-slot, footer { display: none !important; }
+    .steps, header, .section, .contract-actions, footer { display: none !important; }
     .contract-output { display: block !important; }
     .contract-doc { border: none; padding: 1rem; }
   }
@@ -422,7 +429,7 @@
   <!-- SECTION 1: Părți -->
   <div class="section active" id="sec-1">
     <div class="section-title">Informații părți</div>
-    <div class="section-sub">Datele tale și ale clientului</div>
+    <div class="section-sub">Datele tale și ale clientului. Câmpurile cu * sunt obligatorii.</div>
 
     <div class="field">
       <label>Tip serviciu</label>
@@ -433,9 +440,9 @@
       <input type="hidden" id="tip-serviciu" value="it">
     </div>
 
-    <p style="font-size:0.72rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.05em;">— FREELANCER —</p>
+    <p style="font-size:0.75rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.05em;">— FREELANCER —</p>
     <div class="grid-2">
-      <div class="field"><label>Nume complet</label><input type="text" id="f-nume" placeholder="Ion Popescu"></div>
+      <div class="field"><label for="f-nume">Nume complet<span class="req" aria-hidden="true"> *</span></label><input type="text" id="f-nume" aria-required="true" placeholder="Ion Popescu"></div>
       <div class="field"><label>CNP / CUI</label><input type="text" id="f-cui" placeholder="1234567890123"></div>
     </div>
     <div class="grid-2">
@@ -443,9 +450,9 @@
       <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="ion@email.com"></div>
     </div>
 
-    <p style="font-size:0.72rem;color:var(--muted);margin:1.2rem 0 1rem;letter-spacing:0.05em;">— CLIENT —</p>
+    <p style="font-size:0.75rem;color:var(--muted);margin:1.2rem 0 1rem;letter-spacing:0.05em;">— CLIENT —</p>
     <div class="grid-2">
-      <div class="field"><label>Nume / Companie</label><input type="text" id="c-nume" placeholder="Firma SRL"></div>
+      <div class="field"><label for="c-nume">Nume / Companie<span class="req" aria-hidden="true"> *</span></label><input type="text" id="c-nume" aria-required="true" placeholder="Firma SRL"></div>
       <div class="field"><label>CUI / CNP</label><input type="text" id="c-cui" placeholder="RO12345678"></div>
     </div>
     <div class="grid-2">
@@ -463,7 +470,7 @@
     <div class="section-title">Detalii proiect</div>
     <div class="section-sub">Ce servicii vei presta</div>
 
-    <div class="field"><label>Titlu proiect</label><input type="text" id="p-titlu" placeholder="Dezvoltare site web / Logo / Consultanță..."></div>
+    <div class="field"><label for="p-titlu">Titlu proiect<span class="req" aria-hidden="true"> *</span></label><input type="text" id="p-titlu" aria-required="true" placeholder="Dezvoltare site web / Logo / Consultanță..."></div>
     <div class="field"><label>Descriere servicii</label><textarea id="p-desc" placeholder="Descrie pe scurt serviciile prestate..."></textarea></div>
     <div class="grid-2">
       <div class="field"><label>Data începere</label><input type="date" id="p-start"></div>
@@ -483,7 +490,7 @@
     <div class="section-sub">Valoare și modalitate de plată</div>
 
     <div class="grid-2">
-      <div class="field"><label>Valoare totală</label><input type="number" id="pl-valoare" placeholder="1500" min="0"></div>
+      <div class="field"><label for="pl-valoare">Valoare totală<span class="req" aria-hidden="true"> *</span></label><input type="number" id="pl-valoare" aria-required="true" placeholder="1500" min="0"></div>
       <div class="field">
         <label>Monedă</label>
         <select id="pl-moneda">
@@ -508,9 +515,13 @@
         <label>TVA inclus</label>
         <select id="pl-tva">
           <option value="nu">Nu (fără TVA)</option>
-          <option value="da">Da (19% inclus)</option>
+          <option value="da">Da (TVA inclus)</option>
         </select>
       </div>
+    </div>
+    <div class="field field-narrow" id="pl-tva-rate-field" hidden>
+      <label for="pl-tva-rate">Cota de TVA (%)</label>
+      <input type="number" id="pl-tva-rate" value="21" min="0" max="100" step="0.01" inputmode="decimal">
     </div>
     <div class="field"><label>IBAN freelancer</label><input type="text" id="pl-iban" placeholder="RO49AAAA1B31007593840000"></div>
     <div class="field"><label>Penalitate întârziere (%/zi)</label><input type="number" id="pl-penalitate" placeholder="0.1" step="0.1" min="0"></div>
@@ -545,7 +556,6 @@
     <div class="contract-doc" id="contract-doc"></div>
   </div>
 
-  <div class="ad-slot">Spațiu publicitar — Google AdSense</div>
 
   <footer>generator-contract-freelancer.ro &nbsp;·&nbsp; toate drepturile rezervate</footer>
 </div>
@@ -561,7 +571,129 @@
     btn.classList.add('active');
   }
 
+  const LOCALE = 'ro-RO';
+  const DATE_SEP = '.';
+  const DEFAULT_VAT = 21;
+  const VAT_ON = 'da';
+  const TEXT = {
+    required: {
+      'f-nume': 'Completează numele prestatorului.',
+      'c-nume': 'Completează numele clientului.',
+      'p-titlu': 'Completează titlul proiectului.'
+    },
+    dates: 'Data de predare e înaintea datei de început.',
+    value: 'Scrie valoarea contractului, un număr mai mare ca zero.',
+    missing: 'Necompletate (rămân linii goale în contract)',
+    optional: {
+      'f-cui': 'CNP/CUI-ul prestatorului', 'f-adresa': 'adresa prestatorului', 'f-email': 'emailul prestatorului',
+      'c-cui': 'CUI/CNP-ul clientului', 'c-adresa': 'adresa clientului', 'c-rep': 'reprezentantul legal',
+      'p-desc': 'descrierea serviciilor', 'p-start': 'data de început', 'p-end': 'termenul de livrare',
+      'p-revizuiri': 'numărul de revizuiri', 'pl-iban': 'IBAN-ul'
+    }
+  };
+
+  // Câmpurile verificate pe fiecare pas.
+  const STEP_FIELDS = { 1: ['f-nume', 'c-nume'], 2: ['p-titlu', 'p-end'], 3: ['pl-valoare'] };
+
+  function raw(id) { return document.getElementById(id).value.trim(); }
+
+  // Textul scris de om ajunge în pagină ca text, nu ca HTML.
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Valoarea unui câmp, gata de pus în contract; câmp gol: o linie de completat de mână.
+  function g(id) { return esc(raw(id)) || '___'; }
+
+  // „2026-12-25" devine „25.12.2026" sau „25/12/2026".
+  function formatDate(iso, sep = DATE_SEP) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? [m[3], m[2], m[1]].join(sep) : '___';
+  }
+
+  // Cota de TVA din câmp, în procente (0–100). Câmp gol sau nevalid: cota de pornire.
+  function vatRate() {
+    const n = parseFloat(raw('pl-tva-rate').replace(',', '.'));
+    if (!isFinite(n)) return DEFAULT_VAT;
+    return Math.min(100, Math.max(0, n));
+  }
+
+  function fmtRate(rate, locale = LOCALE) {
+    return rate.toLocaleString(locale, { maximumFractionDigits: 2 });
+  }
+
+  // O sumă cu cel mult două zecimale, fără zerouri de umplutură.
+  function money(n) { return String(Math.round(n * 100) / 100); }
+
+  // Avansul și restul, astfel încât împreună să dea exact valoarea.
+  function split(value, share) {
+    const total = parseFloat(value);
+    const deposit = Math.round(total * share * 100) / 100;
+    return [money(deposit), money(total - deposit)];
+  }
+
+  function setError(id, message) {
+    const input = document.getElementById(id);
+    let note = document.getElementById('err-' + id);
+    if (!message) {
+      if (note) note.remove();
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+      return;
+    }
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'err-' + id;
+      note.className = 'field-error';
+      note.setAttribute('role', 'alert');
+      input.closest('.field').appendChild(note);
+    }
+    note.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', note.id);
+  }
+
+  // Ce e greșit pe un pas: perechi [câmp, mesaj].
+  function stepErrors(step) {
+    const errors = [];
+    for (const id of STEP_FIELDS[step] || []) {
+      if (TEXT.required[id] && !raw(id)) errors.push([id, TEXT.required[id]]);
+    }
+    if (step === 2 && raw('p-start') && raw('p-end') && raw('p-end') < raw('p-start')) errors.push(['p-end', TEXT.dates]);
+    if (step === 3 && !(parseFloat(raw('pl-valoare')) > 0)) errors.push(['pl-valoare', TEXT.value]);
+    return errors;
+  }
+
+  // Arată mesajele pasului sub câmpuri; adevărat dacă pasul e în regulă.
+  function validateStep(step) {
+    const errors = stepErrors(step);
+    (STEP_FIELDS[step] || []).forEach(id => setError(id, null));
+    errors.forEach(([id, message]) => setError(id, message));
+    if (errors.length) document.getElementById(errors[0][0]).focus();
+    return errors.length === 0;
+  }
+
+  // Primul pas cu probleme dinaintea pasului cerut, sau 0.
+  function firstInvalidBefore(step) {
+    for (let i = 1; i < step; i++) if (stepErrors(i).length) return i;
+    return 0;
+  }
+
+  function missingOptional() {
+    return Object.keys(TEXT.optional).filter(id => !raw(id)).map(id => TEXT.optional[id]);
+  }
+
   function goTo(step) {
+    const bad = firstInvalidBefore(step);
+    if (bad) {
+      if (!document.getElementById('sec-' + bad).classList.contains('active')) showStep(bad);
+      validateStep(bad);
+      return;
+    }
+    showStep(step);
+  }
+
+  function showStep(step) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.step').forEach(s => { s.classList.remove('active'); });
     document.getElementById('sec-' + step).classList.add('active');
@@ -576,8 +708,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function g(id) { return document.getElementById(id).value || '___'; }
-
   function buildSummary() {
     const modMap = {
       'integral': 'Integral la semnare',
@@ -588,20 +718,20 @@
     };
     document.getElementById('summary').innerHTML = `
       <strong>Freelancer:</strong> ${g('f-nume')} &nbsp;|&nbsp; <strong>Client:</strong> ${g('c-nume')}<br>
-      <strong>Proiect:</strong> ${g('p-titlu')} &nbsp;|&nbsp; <strong>Perioadă:</strong> ${g('p-start')} → ${g('p-end')}<br>
+      <strong>Proiect:</strong> ${g('p-titlu')} &nbsp;|&nbsp; <strong>Perioadă:</strong> ${formatDate(raw('p-start'))} → ${formatDate(raw('p-end'))}<br>
       <strong>Valoare:</strong> ${g('pl-valoare')} ${g('pl-moneda')} &nbsp;|&nbsp; <strong>Plată:</strong> ${modMap[g('pl-mod')] || g('pl-mod')}
+      ${missingOptional().length ? `<br><strong>${TEXT.missing}:</strong> ${missingOptional().join(', ')}.` : ''}
     `;
   }
 
   function getPlataText(mod, valoare, moneda) {
     const v = valoare;
     const m = moneda;
-    const half = (parseFloat(valoare) / 2).toFixed(0);
-    const third = (parseFloat(valoare) * 0.3).toFixed(0);
-    const rest7 = (parseFloat(valoare) * 0.7).toFixed(0);
+    const [half, half2] = split(valoare, 0.5);
+    const [third, rest7] = split(valoare, 0.3);
     const map = {
       'integral': `Valoarea totală de ${v} ${m} se achită integral la semnarea prezentului contract.`,
-      'avans50': `Se achită un avans de ${half} ${m} (50%) la semnarea contractului, iar restul de ${half} ${m} la livrarea finală.`,
+      'avans50': `Se achită un avans de ${half} ${m} (50%) la semnarea contractului, iar restul de ${half2} ${m} la livrarea finală.`,
       'avans30': `Se achită un avans de ${third} ${m} (30%) la semnarea contractului, iar restul de ${rest7} ${m} la livrarea finală.`,
       'livrare': `Valoarea totală de ${v} ${m} se achită integral la livrarea și acceptarea lucrării.`,
       'lunar': `Valoarea de ${v} ${m} se achită lunar, conform graficului convenit între părți.`
@@ -612,12 +742,11 @@
   function getPlataTextEN(mod, valoare, moneda) {
     const v = valoare;
     const m = moneda;
-    const half = (parseFloat(valoare) / 2).toFixed(0);
-    const third = (parseFloat(valoare) * 0.3).toFixed(0);
-    const rest7 = (parseFloat(valoare) * 0.7).toFixed(0);
+    const [half, half2] = split(valoare, 0.5);
+    const [third, rest7] = split(valoare, 0.3);
     const map = {
       'integral': `The total amount of ${v} ${m} is due in full upon signing this agreement.`,
-      'avans50': `A deposit of ${half} ${m} (50%) is due upon signing, with the remaining ${half} ${m} due upon final delivery.`,
+      'avans50': `A deposit of ${half} ${m} (50%) is due upon signing, with the remaining ${half2} ${m} due upon final delivery.`,
       'avans30': `A deposit of ${third} ${m} (30%) is due upon signing, with the remaining ${rest7} ${m} due upon final delivery.`,
       'livrare': `The total amount of ${v} ${m} is due upon delivery and acceptance of the work.`,
       'lunar': `The amount of ${v} ${m} is payable monthly, according to a schedule agreed upon by both parties.`
@@ -636,18 +765,22 @@
   }
 
   function genereaza() {
+    const bad = firstInvalidBefore(4);
+    if (bad) { showStep(bad); validateStep(bad); return; }
+
     const fNume = g('f-nume'), fCui = g('f-cui'), fAdresa = g('f-adresa'), fEmail = g('f-email');
     const cNume = g('c-nume'), cCui = g('c-cui'), cAdresa = g('c-adresa'), cRep = g('c-rep');
-    const pTitlu = g('p-titlu'), pDesc = g('p-desc'), pStart = g('p-start'), pEnd = g('p-end'), pRev = g('p-revizuiri');
+    const pTitlu = g('p-titlu'), pDesc = g('p-desc'), pStart = formatDate(raw('p-start'), '.'), pEnd = formatDate(raw('p-end'), '.'), pRev = g('p-revizuiri');
     const plVal = g('pl-valoare'), plMon = g('pl-moneda'), plMod = g('pl-mod'), plTva = g('pl-tva'), plIban = g('pl-iban'), plPen = g('pl-penalitate');
+    const pStartEN = formatDate(raw('p-start'), '/'), pEndEN = formatDate(raw('p-end'), '/');
     const today = new Date().toLocaleDateString('ro-RO');
     const todayEN = new Date().toLocaleDateString('en-GB');
     const type = serviceType;
 
     const plataRO = getPlataText(plMod, plVal, plMon);
     const plataEN = getPlataTextEN(plMod, plVal, plMon);
-    const tvaRO = plTva === 'da' ? 'Prețul include TVA de 19%.' : 'Prețul nu include TVA (prestator neplătitor de TVA).';
-    const tvaEN = plTva === 'da' ? 'The price includes 19% VAT.' : 'The price does not include VAT (provider not VAT registered).';
+    const tvaRO = plTva === 'da' ? `Prețul include TVA de ${fmtRate(vatRate(), 'ro-RO')}%.` : 'Prețul nu include TVA (prestator neplătitor de TVA).';
+    const tvaEN = plTva === 'da' ? `The price includes ${fmtRate(vatRate(), 'en-US')}% VAT.` : 'The price does not include VAT (provider not VAT registered).';
 
     document.getElementById('contract-doc').innerHTML = `
       <!-- RO -->
@@ -694,12 +827,12 @@
         <div class="sig-block">
           <div class="sig-label">Prestator</div>
           <div class="sig-name">${fNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Semnătură / Data</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Semnătură / Data</div>
         </div>
         <div class="sig-block">
           <div class="sig-label">Beneficiar</div>
           <div class="sig-name">${cNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Semnătură / Data</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Semnătură / Data</div>
         </div>
       </div>
 
@@ -719,7 +852,7 @@
       <p>${getServiceClauseEN(type)}</p>
 
       <h3>3. Timeline</h3>
-      <p>This agreement commences on <strong>${pStart}</strong> and concludes on <strong>${pEnd}</strong>. Number of revisions included: <strong>${pRev}</strong>. Additional revisions will be billed at the agreed hourly rate.</p>
+      <p>This agreement commences on <strong>${pStartEN}</strong> and concludes on <strong>${pEndEN}</strong>. Number of revisions included: <strong>${pRev}</strong>. Additional revisions will be billed at the agreed hourly rate.</p>
 
       <h3>4. Payment Terms</h3>
       <p>The total contract value is <strong>${plVal} ${plMon}</strong>. ${tvaEN}</p>
@@ -749,12 +882,12 @@
         <div class="sig-block">
           <div class="sig-label">Service Provider</div>
           <div class="sig-name">${fNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Signature / Date</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Signature / Date</div>
         </div>
         <div class="sig-block">
           <div class="sig-label">Client</div>
           <div class="sig-name">${cNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Signature / Date</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Signature / Date</div>
         </div>
       </div>
     `;
@@ -772,6 +905,20 @@
 
   // Set today as default start date
   document.getElementById('p-start').value = new Date().toISOString().split('T')[0];
+
+  // Mesajul de sub un câmp dispare când omul începe să-l corecteze.
+  document.addEventListener('input', e => {
+    if (!e.target.id) return;
+    if (document.getElementById('err-' + e.target.id)) setError(e.target.id, null);
+    if (e.target.id === 'p-start' && document.getElementById('err-p-end')) setError('p-end', null);
+  });
+
+  // Câmpul cotei apare doar când prețul include TVA.
+  function syncVatField() {
+    document.getElementById('pl-tva-rate-field').hidden = document.getElementById('pl-tva').value !== VAT_ON;
+  }
+  document.getElementById('pl-tva').addEventListener('change', syncVatField);
+  syncVatField();
 </script>
 </body>
 </html>
